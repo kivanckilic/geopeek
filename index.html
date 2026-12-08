@@ -519,10 +519,12 @@ const I18N = {
     demLook: 'Looking up terrain height…', demOk: 'Terrain height {h} m (Copernicus DEM).', demFail: 'Terrain height lookup failed (offline?). Enter the height manually.',
     savedOk: 'Saved “{n}”.', savedGps: ' Switch to Another location to use it later.', mySite: 'My site {d}', siteN: 'Site {n}', del: 'Delete {n}',
     lastDl: 'Last download was {a} ago; CelesTrak allows one per 2 h.', dlFail: 'Download failed ({m}). Using cached data.', noTleYet: 'No TLE data yet. Use an orbital slot or load a TLE file.',
+    pickSat: 'Choose satellite', updInstall: 'Install update', updInstalling: 'Downloading the update — GEOpeek restarts by itself…', updRestart: 'Updated — if the page does not come back, start lookangles.py again.',
+    updFail: 'Update failed: {m}', updHowDesk: 'Install it with one click — the launcher replaces itself and restarts.', updHowFile: 'Download the new lookangles.py and replace the old file with it.',
     appSec: 'App', appUpd: 'Check for updates', appGet: 'Download update', verNow: 'Installed version {v}.', verWeb: 'Web version — it refreshes itself when a new one is published.',
     updNone: 'Up to date (version {v}).', updAvail: 'New version available: {v} (installed {c}).', updHow: 'The download opens in your browser — tap the file when it finishes and choose Update.',
     updWebOk: 'Up to date.', updWebNew: 'New version found — reloading…', updErr: 'Could not check — no internet connection?',
-    dataFrom: '{n} GEO element sets from {s}, downloaded {a} ago.', srcServer: 'the daily server update', srcCt: 'CelesTrak (direct)', checking: 'Checking…', badFile: 'No valid TLE sets in that file.',
+    dataFrom: '{n} GEO element sets from {s}, downloaded {a} ago.', srcServer: 'the 6-hourly server update', srcCt: 'CelesTrak (direct)', checking: 'Checking…', badFile: 'No valid TLE sets in that file.',
     gPointing: 'Pointing', gPath: 'Path', gPolar: 'Polar mount / DiSEqC', gSun: 'Sun', gOrbit: 'Orbit (TLE)', gElev: 'Elevation and path', gPol: 'Polarisation (fixed antenna)',
     trueAz: 'True azimuth', compAz: 'Compass azimuth', compGon: 'Compass (400 gon)', magDecl: 'Magnetic declination', appEl: 'Apparent elevation', geoEl: 'Geometric elevation (WGS84)',
     refr: 'Refraction (ITU-R P.834)', mount: 'Dish mount setting', skewBehind: 'Skew, from behind dish', skewFacing: 'Skew, facing the LNB', slant: 'Slant range', oneWay: 'One-way delay',
@@ -536,14 +538,14 @@ const I18N = {
     site: 'Site', devLoc: 'Device location', manualLoc: 'Manual', hgtSea: 'Height above sea (m)', listHead: ['Name', 'NORAD', 'Lon', 'El'], shownOf: '{a} of {b} shown, sorted east → west',
     slotHint: 'Nominal geostationary position (r = 42 164 km, zero inclination).', srcUrl: 'Source URL', refreshNow: 'Refresh now', clearCache: 'Clear cache', orLoad: 'Or load a TLE file (.txt / .tle, 3-line format)',
     orPaste: 'Or paste TLE text', usePaste: 'Use pasted TLEs', dataBox: 'Orbital data (CelesTrak / NORAD)', details: 'Details',
-    dlHint: 'Downloaded at most once every 24 h and cached. CelesTrak updates GP data about every 2 h and blocks repeated downloads, so manual refresh is locked for 2 h after a download.',
+    dlHint: 'Refreshed automatically every 6 h and cached. CelesTrak updates GP data about every 2 h and blocks repeated downloads, so manual refresh is locked for 2 h after a download.',
     siteHint: 'Lat/lon accept decimal (−33.9) or DMS (39 55 20 N, 32°51′35″E). Typing a value switches to Manual. GPS height is above the WGS84 ellipsoid, terrain (DEM) height above sea level; the ~30–40 m difference moves the angles by less than 0.001°.',
     waitPerm: 'Waiting for location permission / first fix…', manualKept: 'Manual site. The last device fix stays in the fields until you edit them.', manualSite: 'Manual site.',
     fixDesk: 'Fix ±{m} m · {a} ago · height {h}', permDesk: 'Location permission denied (or blocked by this page’s sandbox). Using the manual site.', timeoutDesk: 'No location fix yet (timeout); still trying.',
     hGpsAcc: '{v} m from GPS (±{a} m)', hDemDesk: '{v} m terrain (DEM)', hLook: 'looking up terrain height…', hFail: 'unavailable; terrain lookup failed (retrying in 60 s) — or enter it manually',
     downloading: 'Downloading…', stNoTle: 'No TLE data — load a file or use an orbital slot', stCt: 'CelesTrak', stLoaded: 'loaded {s}', stAuto: 'auto refresh in {a}', stLiveNa: ' · live download unavailable', stLastFail: ' · last CelesTrak attempt failed, using cache',
     dlLauncher: '{n} element sets, downloaded from CelesTrak {a} ago and cached by the launcher.', lastErr: 'Last error: {e}', dlDirect: 'Downloaded {n} element sets.', launcherFail: 'Launcher could not get TLEs: {m}',
-    corsFail: 'Download failed ({m}). The browser blocked the request (sandboxed page or CORS). Run the launcher (lookangles.py), or load/paste a TLE file below.', launcherUrl: 'Running under the launcher: the source URL is set with --tle-url and data is cached on disk (max. one CelesTrak download per 24 h).',
+    corsFail: 'Download failed ({m}). The browser blocked the request (sandboxed page or CORS). Run the launcher (lookangles.py), or load/paste a TLE file below.', launcherUrl: 'Running under the launcher: the source URL is set with --tle-url and data is cached on disk (CelesTrak is downloaded every 6 h).',
     cleared: 'Cache cleared.', loadedFrom: 'Loaded {n} element sets from {f}.', loadedN: 'Loaded {n} element sets.', badPaste: 'No valid TLE sets found in the pasted text.', fromFile: 'from file', pasted: 'pasted',
     north: 'N', east: 'E', south: 'S', west: 'W', sun: 'Sun', min: 'min', hr: 'h', day: 'd'
   },
@@ -579,10 +581,12 @@ const I18N = {
     demLook: 'Arazi yüksekliği sorgulanıyor…', demOk: 'Arazi yüksekliği {h} m (Copernicus DEM).', demFail: 'Arazi yüksekliği alınamadı (çevrimdışı?). Yüksekliği elle girin.',
     savedOk: '“{n}” kaydedildi.', savedGps: ' Daha sonra kullanmak için Başka konum’a geçin.', mySite: 'Konumum {d}', siteN: 'Konum {n}', del: '{n} sil',
     lastDl: 'Son indirme {a} önceydi; CelesTrak 2 saatte bir izin veriyor.', dlFail: 'İndirme başarısız ({m}). Önbellekteki veri kullanılıyor.', noTleYet: 'Henüz TLE verisi yok. Yörünge slotu kullanın veya TLE dosyası yükleyin.',
+    pickSat: 'Uydu seç', updInstall: 'Güncellemeyi kur', updInstalling: 'Güncelleme indiriliyor — GEOpeek kendini yeniden başlatacak…', updRestart: 'Güncellendi — sayfa geri gelmezse lookangles.py’yi yeniden çalıştırın.',
+    updFail: 'Güncelleme başarısız: {m}', updHowDesk: 'Tek tıkla kurabilirsiniz — başlatıcı kendini yeniler ve yeniden başlar.', updHowFile: 'Yeni lookangles.py dosyasını indirip eskisinin yerine koyun.',
     appSec: 'Uygulama', appUpd: 'Güncellemeleri denetle', appGet: 'Güncellemeyi indir', verNow: 'Yüklü sürüm {v}.', verWeb: 'Web sürümü — yeni sürüm yayınlanınca kendiliğinden yenilenir.',
     updNone: 'Uygulama güncel (sürüm {v}).', updAvail: 'Yeni sürüm var: {v} (yüklü: {c}).', updHow: 'İndirme tarayıcıda açılır — bitince dosyaya dokunup “Güncelle”yi seçin.',
     updWebOk: 'Güncel.', updWebNew: 'Yeni sürüm bulundu — yenileniyor…', updErr: 'Denetlenemedi — internet bağlantısı yok mu?',
-    dataFrom: '{n} GEO yörünge seti, kaynak: {s}, {a} önce indirildi.', srcServer: 'günlük sunucu güncellemesi', srcCt: 'CelesTrak (doğrudan)', checking: 'Denetleniyor…', badFile: 'Dosyada geçerli TLE seti yok.',
+    dataFrom: '{n} GEO yörünge seti, kaynak: {s}, {a} önce indirildi.', srcServer: '6 saatlik sunucu güncellemesi', srcCt: 'CelesTrak (doğrudan)', checking: 'Denetleniyor…', badFile: 'Dosyada geçerli TLE seti yok.',
     gPointing: 'Yönlendirme', gPath: 'Yol', gPolar: 'Polar montaj / DiSEqC', gSun: 'Güneş', gOrbit: 'Yörünge (TLE)', gElev: 'Elevasyon ve yol', gPol: 'Polarizasyon (sabit anten)',
     trueAz: 'Coğrafi azimut', compAz: 'Pusula azimutu', compGon: 'Pusula (400 gon)', magDecl: 'Manyetik sapma', appEl: 'Görünür elevasyon', geoEl: 'Geometrik elevasyon (WGS84)',
     refr: 'Kırılma (ITU-R P.834)', mount: 'Çanak montaj ayarı', skewBehind: 'LNB, çanak arkasından', skewFacing: 'LNB, LNB’ye bakarken', slant: 'Eğik mesafe', oneWay: 'Tek yön gecikme',
@@ -595,14 +599,14 @@ const I18N = {
     site: 'Konum', devLoc: 'Cihaz konumu', manualLoc: 'Elle', hgtSea: 'Deniz seviyesinden yükseklik (m)', listHead: ['Ad', 'NORAD', 'Boylam', 'El'], shownOf: '{b} uydudan {a} gösteriliyor, doğudan batıya',
     slotHint: 'Nominal yer sabit konum (r = 42 164 km, sıfır eğim).', srcUrl: 'Kaynak URL', refreshNow: 'Şimdi yenile', clearCache: 'Önbelleği temizle', orLoad: 'Veya TLE dosyası yükleyin (.txt / .tle, 3 satır biçimi)',
     orPaste: 'Veya TLE metni yapıştırın', usePaste: 'Yapıştırılan TLE’leri kullan', dataBox: 'Yörünge verisi (CelesTrak / NORAD)', details: 'Ayrıntılar',
-    dlHint: 'En fazla 24 saatte bir indirilir ve önbelleğe alınır. CelesTrak verisi yaklaşık 2 saatte bir güncellenir ve tekrarlı indirmeleri engeller; bu yüzden elle yenileme indirmeden sonra 2 saat kilitlidir.',
+    dlHint: '6 saatte bir kendiliğinden yenilenir ve önbelleğe alınır. CelesTrak verisi yaklaşık 2 saatte bir güncellenir ve tekrarlı indirmeleri engeller; bu yüzden elle yenileme indirmeden sonra 2 saat kilitlidir.',
     siteHint: 'Enlem/boylam ondalık (−33.9) veya DMS (39 55 20 N, 32°51′35″E) kabul eder. Değer yazmak Elle moduna geçirir. GPS yüksekliği WGS84 elipsoidine, arazi (DEM) yüksekliği deniz seviyesine göredir; ~30–40 m fark açıları 0.001°’den az değiştirir.',
     waitPerm: 'Konum izni / ilk konum bekleniyor…', manualKept: 'Elle konum. Son cihaz konumu siz düzenleyene kadar alanlarda kalır.', manualSite: 'Elle konum.',
     fixDesk: 'Konum ±{m} m · {a} önce · yükseklik {h}', permDesk: 'Konum izni reddedildi (veya sayfa sandbox’ı engelledi). Elle konum kullanılıyor.', timeoutDesk: 'Henüz konum yok (zaman aşımı); deneniyor.',
     hGpsAcc: 'GPS’ten {v} m (±{a} m)', hDemDesk: '{v} m arazi (DEM)', hLook: 'arazi yüksekliği sorgulanıyor…', hFail: 'alınamadı; arazi sorgusu başarısız (60 sn’de tekrar) — veya elle girin',
     downloading: 'İndiriliyor…', stNoTle: 'TLE verisi yok — dosya yükleyin veya yörünge slotu kullanın', stCt: 'CelesTrak', stLoaded: '{s} yüklendi', stAuto: '{a} sonra otomatik yenileme', stLiveNa: ' · canlı indirme kullanılamıyor', stLastFail: ' · son CelesTrak denemesi başarısız, önbellek kullanılıyor',
     dlLauncher: '{n} yörünge seti, {a} önce CelesTrak’tan indirildi ve başlatıcı tarafından önbelleğe alındı.', lastErr: 'Son hata: {e}', dlDirect: '{n} yörünge seti indirildi.', launcherFail: 'Başlatıcı TLE alamadı: {m}',
-    corsFail: 'İndirme başarısız ({m}). Tarayıcı isteği engelledi (sandbox veya CORS). Başlatıcıyı (lookangles.py) çalıştırın veya aşağıdan TLE dosyası yükleyin/yapıştırın.', launcherUrl: 'Başlatıcı altında çalışıyor: kaynak URL --tle-url ile ayarlanır ve veri diskte önbelleğe alınır (24 saatte en fazla bir CelesTrak indirmesi).',
+    corsFail: 'İndirme başarısız ({m}). Tarayıcı isteği engelledi (sandbox veya CORS). Başlatıcıyı (lookangles.py) çalıştırın veya aşağıdan TLE dosyası yükleyin/yapıştırın.', launcherUrl: 'Başlatıcı altında çalışıyor: kaynak URL --tle-url ile ayarlanır ve veri diskte önbelleğe alınır (CelesTrak verisi 6 saatte bir indirilir).',
     cleared: 'Önbellek temizlendi.', loadedFrom: '{f} dosyasından {n} yörünge seti yüklendi.', loadedN: '{n} yörünge seti yüklendi.', badPaste: 'Yapıştırılan metinde geçerli TLE seti yok.', fromFile: 'dosyadan', pasted: 'yapıştırıldı',
     north: 'K', east: 'D', south: 'G', west: 'B', sun: 'Güneş', min: 'dk', hr: 'sa', day: 'g'
   }
@@ -912,7 +916,7 @@ const deg = (v, d = 1) => `${f(v, d)}<sup>°</sup>`;
 const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
 const ago = ms => { const h = ms / 3600000; return h < 1 ? Math.max(0, Math.round(h * 60)) + ' ' + T('min') : h < 48 ? h.toFixed(1) + ' ' + T('hr') : Math.round(h / 24) + ' ' + T('day'); };
 LA.wmmLoad('1,0,-29351.8,0.0,12.0,0.0;1,1,-1410.8,4545.4,9.7,-21.5;2,0,-2556.6,0.0,-11.6,0.0;2,1,2951.1,-3133.6,-5.2,-27.7;2,2,1649.3,-815.1,-8.0,-12.1;3,0,1361.0,0.0,-1.3,0.0;3,1,-2404.1,-56.6,-4.2,4.0;3,2,1243.8,237.5,0.4,-0.3;3,3,453.6,-549.5,-15.6,-4.1;4,0,895.0,0.0,-1.6,0.0;4,1,799.5,278.6,-2.4,-1.1;4,2,55.7,-133.9,-6.0,4.1;4,3,-281.1,212.0,5.6,1.6;4,4,12.1,-375.6,-7.0,-4.4;5,0,-233.2,0.0,0.6,0.0;5,1,368.9,45.4,1.4,-0.5;5,2,187.2,220.2,0.0,2.2;5,3,-138.7,-122.9,0.6,0.4;5,4,-142.0,43.0,2.2,1.7;5,5,20.9,106.1,0.9,1.9;6,0,64.4,0.0,-0.2,0.0;6,1,63.8,-18.4,-0.4,0.3;6,2,76.9,16.8,0.9,-1.6;6,3,-115.7,48.8,1.2,-0.4;6,4,-40.9,-59.8,-0.9,0.9;6,5,14.9,10.9,0.3,0.7;6,6,-60.7,72.7,0.9,0.9;7,0,79.5,0.0,-0.0,0.0;7,1,-77.0,-48.9,-0.1,0.6;7,2,-8.8,-14.4,-0.1,0.5;7,3,59.3,-1.0,0.5,-0.8;7,4,15.8,23.4,-0.1,0.0;7,5,2.5,-7.4,-0.8,-1.0;7,6,-11.1,-25.1,-0.8,0.6;7,7,14.2,-2.3,0.8,-0.2;8,0,23.2,0.0,-0.1,0.0;8,1,10.8,7.1,0.2,-0.2;8,2,-17.5,-12.6,0.0,0.5;8,3,2.0,11.4,0.5,-0.4;8,4,-21.7,-9.7,-0.1,0.4;8,5,16.9,12.7,0.3,-0.5;8,6,15.0,0.7,0.2,-0.6;8,7,-16.8,-5.2,-0.0,0.3;8,8,0.9,3.9,0.2,0.2;9,0,4.6,0.0,-0.0,0.0;9,1,7.8,-24.8,-0.1,-0.3;9,2,3.0,12.2,0.1,0.3;9,3,-0.2,8.3,0.3,-0.3;9,4,-2.5,-3.3,-0.3,0.3;9,5,-13.1,-5.2,0.0,0.2;9,6,2.4,7.2,0.3,-0.1;9,7,8.6,-0.6,-0.1,-0.2;9,8,-8.7,0.8,0.1,0.4;9,9,-12.9,10.0,-0.1,0.1;10,0,-1.3,0.0,0.1,0.0;10,1,-6.4,3.3,0.0,0.0;10,2,0.2,0.0,0.1,-0.0;10,3,2.0,2.4,0.1,-0.2;10,4,-1.0,5.3,-0.0,0.1;10,5,-0.6,-9.1,-0.3,-0.1;10,6,-0.9,0.4,0.0,0.1;10,7,1.5,-4.2,-0.1,0.0;10,8,0.9,-3.8,-0.1,-0.1;10,9,-2.7,0.9,-0.0,0.2;10,10,-3.9,-9.1,-0.0,-0.0;11,0,2.9,0.0,0.0,0.0;11,1,-1.5,0.0,-0.0,-0.0;11,2,-2.5,2.9,0.0,0.1;11,3,2.4,-0.6,0.0,-0.0;11,4,-0.6,0.2,0.0,0.1;11,5,-0.1,0.5,-0.1,-0.0;11,6,-0.6,-0.3,0.0,-0.0;11,7,-0.1,-1.2,-0.0,0.1;11,8,1.1,-1.7,-0.1,-0.0;11,9,-1.0,-2.9,-0.1,0.0;11,10,-0.2,-1.8,-0.1,0.0;11,11,2.6,-2.3,-0.1,0.0;12,0,-2.0,0.0,0.0,0.0;12,1,-0.2,-1.3,0.0,-0.0;12,2,0.3,0.7,-0.0,0.0;12,3,1.2,1.0,-0.0,-0.1;12,4,-1.3,-1.4,-0.0,0.1;12,5,0.6,-0.0,-0.0,-0.0;12,6,0.6,0.6,0.1,-0.0;12,7,0.5,-0.1,-0.0,-0.0;12,8,-0.1,0.8,0.0,0.0;12,9,-0.4,0.1,0.0,-0.0;12,10,-0.2,-1.0,-0.1,-0.0;12,11,-1.3,0.1,-0.0,0.0;12,12,-0.7,0.2,-0.1,-0.1');
-const CELESTRAK = 'https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle', DAY = 86400000, MINREF = 2 * 3600000;
+const CELESTRAK = 'https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle', DAY = 86400000, REFRESH = 6 * 3600000, MINREF = 2 * 3600000;
 // Inside the Android app the page is served from bundled assets; the daily TLE file comes from the GitHub Pages site.
 const NATIVE = location.hostname === 'appassets.androidplatform.net' || !!window.GEOpeekNative;
 const DATA = NATIVE ? 'https://kivanckilic.github.io/geopeek/data/' : 'data/';
@@ -997,8 +1001,8 @@ async function loadData(force) {
       if (!meta || meta.src !== 'server' || at !== meta.at || !sats.length) { if (useText(t, { at, src: 'server' })) { dataErr = ''; renderAll(); return; } } else { dataErr = ''; renderAll(); return; }
     }
   } catch (e) { }
-  const age = meta && meta.src === 'celestrak' ? Date.now() - meta.at : Infinity;   // 2) direct CelesTrak, max once per 24 h
-  if (!force && age < DAY) return renderAll();
+  const age = meta && meta.src === 'celestrak' ? Date.now() - meta.at : Infinity;   // 2) direct CelesTrak, max once per 6 h
+  if (!force && age < REFRESH) return renderAll();
   if (force && age < MINREF) { dataErr = T('lastDl', { a: ago(age) }); return renderAll(); }
   try {
     const r = await fetch(CELESTRAK, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1010,7 +1014,7 @@ async function loadData(force) {
 function dataStatus() {
   const dot = $('dataDot'), txt = $('dataTxt');
   if (!meta) { dot.className = 'dot bad'; txt.textContent = T('noData'); $('dataMsg').textContent = dataErr || T('noTleYet'); return; }
-  const age = Date.now() - meta.at; dot.className = 'dot ' + (age < 1.5 * DAY ? 'ok' : 'wait');
+  const age = Date.now() - meta.at; dot.className = 'dot ' + (age < 2 * REFRESH ? 'ok' : 'wait');
   txt.textContent = T('satsAge', { n: sats.length, a: ago(age) });
   $('dataMsg').className = 'msg' + (dataErr ? ' bad' : '');
   $('dataMsg').textContent = T('dataFrom', { n: sats.length, s: meta.src === 'server' ? T('srcServer') : meta.src === 'celestrak' ? T('srcCt') : meta.src, a: ago(age) }) + (dataErr ? ' ' + dataErr : '');
