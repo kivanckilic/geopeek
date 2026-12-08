@@ -234,7 +234,7 @@ details.data[open] summary::after{transform:rotate(225deg)}
   </div>
 </details>
 <details class="data card" id="appBox">
-  <summary><span><span data-t="appSec"></span> · v2.1.0</span></summary>
+  <summary><span><span data-t="appSec"></span> · v2.1.1</span></summary>
   <div class="msg" id="updMsg" aria-live="polite"></div>
   <div class="btns"><button class="btn ghost" id="appUpd" data-t="appUpd"></button><button class="btn" id="appGet" hidden></button></div>
 </details>
@@ -869,7 +869,7 @@ LA.wmmLoad('1,0,-29351.8,0.0,12.0,0.0;1,1,-1410.8,4545.4,9.7,-21.5;2,0,-2556.6,0
 
 const SLOTS = [['Türksat 42°E', 42], ['Türksat 31°E', 31], ['Türksat 50°E', 50], ['Hot Bird 13°E', 13], ['Astra 19.2°E', 19.2], ['Astra 23.5°E', 23.5], ['Astra 28.2°E', 28.2], ['Eutelsat 7°E', 7], ['Eutelsat 36°E', 36], ['Arabsat 26°E', 26], ['Hellas Sat 39°E', 39], ['Azerspace 46°E', 46], ['Yahsat 52.5°E', 52.5], ['Nilesat 7°W', -7]];
 const DAY = 86400000, REFRESH = 6 * 3600000, MINREF = 2 * 3600000;   // NORAD data is refreshed every 6 h
-const APP_VER = '2.1.0', UPD_BASE = 'https://kivanckilic.github.io/geopeek/desktop/';
+const APP_VER = '2.1.1', UPD_BASE = 'https://kivanckilic.github.io/geopeek/desktop/';
 // Published on GitHub Pages next to the phone app: read the 6-hourly TLE file the site already hosts.
 const PAGES = /\.github\.io$/.test(location.hostname), PAGES_DATA = '../data/';
 const st = Object.assign({ lat: '39.9334', lon: '32.8597', hgt: 938, off: 0, magAuto: true, mag: 0, src: 'tle', slot: 42, sel: null, visOnly: true, url: $('url').value, loc: 'device', lang: null, theme: 'auto', view: 'globe' }, LS.get('la.settings') || {});
