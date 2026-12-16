@@ -20,7 +20,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Assemble site and fetch GEO element sets from CelesTrak
         run: |
@@ -28,15 +28,22 @@ jobs:
           mkdir -p site/data
           cp -r index.html manifest.webmanifest sw.js icons site/
           if [ -d desktop ]; then cp -r desktop site/; fi
-          curl -fsS --retry 3 --retry-delay 30 \
-            -A "AntennaLookAngles-PWA (GitHub Actions, one download per 6 h)" \
-            "https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle" \
-            -o site/data/geo.tle
-          # refuse to publish anything that is not TLE text (e.g. a 403 explanation page)
-          grep -q '^1 ' site/data/geo.tle && grep -q '^2 ' site/data/geo.tle
-          N=$(grep -c '^1 ' site/data/geo.tle)
-          printf '{"fetched":"%s","source":"CelesTrak GROUP=geo","count":%s}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$N" > site/data/meta.json
-          echo "Published $N element sets"
+          URL="https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle"
+          SITE="https://kivanckilic.github.io/geopeek/data"
+          is_tle() { grep -q '^1 ' "$1" && grep -q '^2 ' "$1"; }   # refuse e.g. a 403 explanation page
+          if curl -fsS --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 20 \
+               -A "AntennaLookAngles-PWA (GitHub Actions, one download per 6 h)" "$URL" -o site/data/geo.tle \
+             && is_tle site/data/geo.tle; then
+            N=$(grep -c '^1 ' site/data/geo.tle)
+            printf '{"fetched":"%s","source":"CelesTrak GROUP=geo","count":%s}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$N" > site/data/meta.json
+            echo "Published $N element sets"
+          else
+            # CelesTrak unreachable: keep the data that is online now (the apps then fetch CelesTrak themselves)
+            echo "::warning::CelesTrak could not be reached - republishing the previous element sets"
+            curl -fsS --retry 3 --retry-delay 10 "$SITE/geo.tle" -o site/data/geo.tle
+            curl -fsS --retry 3 --retry-delay 10 "$SITE/meta.json" -o site/data/meta.json
+            is_tle site/data/geo.tle
+          fi
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

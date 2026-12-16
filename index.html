@@ -992,23 +992,28 @@ function useText(text, m) {
   if (!st.sel || !sats.find(s => s.id === st.sel)) { let t = sats.find(s => /TURKSAT 4A/.test(s.name)); if (!t) { let be = -99; for (const q of sats) { const p = pos.get(q.id); if (p && p.el > be) { be = p.el; t = q; } } } st.sel = (t || sats[0]).id; save(); }
   return true;
 }
+let ctTry = 0;   // last automatic CelesTrak attempt (this session)
 async function loadData(force) {
-  try {   // 1) file published next to the app by the daily GitHub Action
+  try {   // 1) file published next to the app by the GitHub Action (scheduled every 6 h; GitHub sometimes skips runs)
     const r = await fetch(DATA + 'geo.tle', { cache: 'no-cache' });
     if (r.ok) {
       const t = await r.text(); let at = Date.now();
       try { const m = await (await fetch(DATA + 'meta.json', { cache: 'no-cache' })).json(); at = Date.parse(m.fetched) || at; } catch (e) { }
-      if (!meta || meta.src !== 'server' || at !== meta.at || !sats.length) { if (useText(t, { at, src: 'server' })) { dataErr = ''; renderAll(); return; } } else { dataErr = ''; renderAll(); return; }
+      // take it unless what we already have is newer (e.g. our own CelesTrak download)
+      if (!meta || !sats.length || at > meta.at || (meta.src === 'server' && at !== meta.at)) useText(t, { at, src: 'server' });
     }
   } catch (e) { }
-  const age = meta && meta.src === 'celestrak' ? Date.now() - meta.at : Infinity;   // 2) direct CelesTrak, max once per 6 h
-  if (!force && age < REFRESH) return renderAll();
-  if (force && age < MINREF) { dataErr = T('lastDl', { a: ago(age) }); return renderAll(); }
+  // 2) direct CelesTrak when the data is older than 6 h (+1 h grace for the GitHub schedule), or on request
+  const age = meta ? Date.now() - meta.at : Infinity;
+  if (!force && (age < REFRESH + 3600000 || Date.now() - ctTry < 3600000)) { dataErr = ''; return renderAll(); }
+  if (force && meta && meta.src === 'celestrak' && age < MINREF) { dataErr = T('lastDl', { a: ago(age) }); return renderAll(); }
+  if (force && age < REFRESH && meta && meta.src === 'server') { dataErr = ''; return renderAll(); }   // site data is current
+  ctTry = Date.now();
   try {
     const r = await fetch(CELESTRAK, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status);
     if (!useText(await r.text(), { at: Date.now(), src: 'celestrak' })) throw new Error('no TLE sets in response');
     dataErr = '';
-  } catch (e) { dataErr = T('dlFail', { m: e.message || e }); }
+  } catch (e) { dataErr = (force || !meta) ? T('dlFail', { m: e.message || e }) : ''; }   // stale-but-usable data: stay quiet
   renderAll();
 }
 function dataStatus() {
